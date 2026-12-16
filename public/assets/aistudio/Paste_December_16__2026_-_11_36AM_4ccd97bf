@@ -1,0 +1,648 @@
+You are a world-class full-stack product builder, creative director, and UI/UX designer.
+
+Build a premium modern dental clinic website with a real booking system and a secure admin dashboard.
+
+The final result should feel like it was designed by a top-tier healthcare design agency and built as a real production-ready product.
+
+Do not create a generic template.
+Do not create a basic admin panel.
+Do not make small visual improvements.
+Create a complete, polished, premium dental clinic experience from the first version.
+
+Tech stack:
+- React
+- TypeScript
+- Vite
+- Supabase for database, backend, and auth
+
+================================================
+SUPABASE CONNECTION
+================================================
+
+Use these Supabase credentials:
+
+VITE_SUPABASE_URL=PASTE_YOUR_SUPABASE_URL_HERE
+VITE_SUPABASE_ANON_KEY=PASTE_YOUR_PUBLISHABLE_KEY_HERE
+
+Rules:
+- Use these values as environment variables
+- Do not hardcode them inside components
+- Create the Supabase client in src/lib/supabase.ts
+- Use import.meta.env.VITE_SUPABASE_URL and import.meta.env.VITE_SUPABASE_ANON_KEY
+
+================================================
+HOSTING-READY PROJECT
+================================================
+
+Static website: Supabase is the backend, and npm run build publishes the dist folder (for example as a Vite web app on Hostinger).
+
+- React + Vite client only: no Express, server.js or other server code.
+- No Gemini or other AI API. Remove unused starter code and packages (for example @google/genai, express, dotenv) and any server-side AI capability in metadata.json.
+- Only two environment variables, VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY: list exactly these in .env.example (no GEMINI_API_KEY or APP_URL).
+- Minimal, mutually compatible dependencies; don't pin a separate esbuild or other build tool (Vite brings its own). Plain npm install and npm run build must succeed, without --force or --legacy-peer-deps.
+- Set "engines" in package.json to the Node.js versions the installed Vite supports.
+- Add public/.htaccess as a single-page-app fallback (existing files as they are, every other path to index.html) so /admin still loads after a refresh on Apache/LiteSpeed hosting such as Hostinger.
+- npm run build must write index.html, the JS and CSS assets, .htaccess and every image the site uses into dist.
+
+================================================
+DATABASE SCHEMA
+================================================
+
+Use this exact schema. Do not rename fields or invent new ones.
+
+services:
+- id
+- name
+- description
+- duration_minutes
+- price
+- is_active
+- created_at
+
+appointments:
+- id
+- full_name
+- email
+- phone
+- service_id
+- appointment_date
+- start_time
+- end_time
+- status
+- notes
+- created_at
+
+business_hours:
+- id
+- weekday
+- is_open
+- start_time
+- end_time
+
+blocked_dates:
+- id
+- blocked_date
+- reason
+- created_at
+
+clinic_settings:
+- id
+- clinic_name
+- clinic_email
+- clinic_phone
+- clinic_address
+- slot_interval_minutes
+- booking_notice_hours
+- time_zone
+- created_at
+
+admin_users:
+- id
+- user_id
+- created_at
+
+Important:
+- Use clinic_settings for clinic business information.
+- Use clinic_name, clinic_email, clinic_phone, and clinic_address.
+- Use only the tables and columns listed above. Do not create, rename or guess other settings tables.
+- Use admin_users.user_id to check admin access.
+- Do not check admin access by email.
+- Do not use fake local authentication.
+- Do not use fake local data.
+- Do not rename any table or field.
+
+================================================
+PROJECT GOAL
+================================================
+
+Create a complete dental clinic booking website where visitors can:
+- view dental services
+- select a service
+- select a date
+- see available time slots
+- enter their details
+- submit a real appointment request
+- see that their request was received and is pending confirmation
+
+Create a secure admin dashboard where the clinic owner or dental office manager can manage:
+- appointments
+- services
+- business hours
+- blocked dates
+- clinic settings
+
+Everything in the dashboard should be useful and editable, not just displayed.
+
+================================================
+ART DIRECTION
+================================================
+
+For patients, often a little anxious, booking a checkup or treatment: the site should feel bright, calm and clinically clean, with nothing to decode.
+
+Palette (roles, not decoration):
+- Background: cool white #F8FBFD, with pale blue #EAF3F8 for bands
+- Text: #12263A for body, #4A5D70 for muted text
+- Primary (buttons, links, selected booking states): clinic blue #1B5E8C
+- Accent (small highlights only): mint #7FD1B9
+- Keep body text at least 4.5:1 contrast against its background, including text placed over photos.
+
+Typography:
+- Headings: Lexend at 500
+- Body and forms: Atkinson Hyperlegible
+- Treatment names in sentence case; durations and prices in tabular numerals
+
+Composition:
+- Hero: a bright treatment room or a friendly consultation, the clinic name, the phone number and "Book your appointment"
+- Services as a clean two-column list with duration and price, routine visits (checkup, cleaning) first
+- Address, phone and opening hours in a quiet pale-blue band above booking
+
+Motion:
+- 150 ms fades on booking steps only; no bouncing icons; respect reduced motion
+
+Avoid:
+- Cartoon teeth, close-ups of mouths or instruments, and before/after smile promises
+- Generic AI-site patterns: gradient blobs or mesh backgrounds, glassmorphism, neon glows, a card around every element, giant empty hero text, fake dashboards or charts on the public site, and decorative animation that delays content.
+
+================================================
+IMAGE AND VISUAL STORYTELLING REQUIREMENTS
+================================================
+
+The public website must use strong, high-quality, niche-specific dental imagery from the first version.
+
+Do not create a premium layout with no images.
+Do not rely only on icons, gradients, or abstract shapes.
+Use real, relevant imagery in the right places to make the site feel complete, trustworthy, clean, and premium.
+
+Image style:
+- premium dental clinic photography
+- clean modern healthcare environment
+- bright natural or clinical lighting
+- calm professional mood
+- modern treatment room
+- friendly dentist consultation
+- patient-friendly atmosphere
+- reception area
+- clean dental tools shown tastefully
+- refined and realistic
+- good cropping
+- consistent visual style across the website
+
+Good image subjects:
+- modern dental clinic interior
+- dentist consulting with patient
+- dental professional in a clean treatment room
+- patient smiling naturally
+- dental chair and modern clinic environment
+- clean dental tools, not graphic
+- reception or waiting area
+- friendly dental team
+- calm consultation moment
+
+Do not use:
+- graphic dental procedure imagery
+- scary dental imagery
+- blood, injury, pain, or uncomfortable visuals
+- overly clinical hospital imagery
+- spa imagery
+- barbershop imagery
+- hair salon imagery
+- restaurant imagery
+- fitness imagery
+- low-resolution images
+- awkward stock photos
+- broken image links
+- random model portraits unrelated to dental care
+
+Implementation:
+- Use reliable external image URLs if needed.
+- Prefer high-quality Unsplash-style imagery or other stable image sources.
+- Make sure image links actually load.
+- Use descriptive alt text.
+- Use object-fit: cover and intentional cropping.
+- Keep the layout responsive.
+- If an image fails, the layout should still look good.
+- Keep images easy to replace later by storing image URLs in a clear data structure, config object, or component-level constants.
+
+Every image should support the dental clinic brand, improve trust, and make the section feel more premium.
+
+================================================
+BRAND DIRECTION
+================================================
+
+Use dental and healthcare-specific language:
+- Dental Clinic
+- Dentist
+- Dental Care
+- Patient
+- Appointment
+- Service
+- Checkup
+- Cleaning
+- Whitening
+- Filling
+- Consultation
+- Oral Health
+- Smile Care
+- Book your appointment
+- Schedule your visit
+
+Do not use:
+- coaching
+- trainer
+- workout
+- spa
+- massage
+- barbershop
+- barber
+- haircut
+- restaurant
+- reservation
+- table
+- salon
+- stylist
+
+Avoid unrealistic medical claims.
+Do not promise guaranteed results.
+Do not use fear-based dental messaging.
+Do not use scary dental language.
+Focus on trust, comfort, clarity, prevention, smile confidence, cleanliness, and professional care.
+
+================================================
+PUBLIC WEBSITE
+================================================
+
+Create:
+- Navbar
+- Hero section
+- Services section
+- About section
+- Booking section
+- Request-received screen (the booking is pending until the business confirms it)
+- Footer
+
+Public website requirements:
+- Load real services from the services table.
+- Only show active services on the public website.
+- Use clinic_settings for clinic name, email, phone, and address when available.
+- Make the booking section polished and easy to follow.
+- Use strong dental-specific imagery throughout the public website.
+- The site should look like a real premium dental clinic website, not a simple template.
+
+================================================
+PUBLIC WEBSITE QUALITY EXPECTATIONS
+================================================
+
+Navbar:
+- refined and premium
+- clean dental brand presence
+- elegant spacing
+- polished booking CTA
+
+Hero:
+- visually striking and premium
+- must include a strong, relevant dental clinic visual
+- use imagery such as modern clinic interior, dentist consultation, clean treatment room, or friendly dental care setting
+- text over the photo stays readable (a subtle scrim only where needed); a split or inset photo is fine
+- maintain strong text readability
+- strong headline hierarchy
+- calm and trustworthy supporting text
+- polished CTA buttons
+
+Services:
+- lay services out as ART DIRECTION describes; a well-set list, menu or timetable is right
+- make them feel premium, clean and easy to scan
+- service photos only where ART DIRECTION places them; it wins over the image suggestions below
+- show service name, description, duration, price, and booking affordance
+- services should be dynamic from Supabase
+
+Suggested image direction for services:
+- Dental Checkup: dentist consultation or clean exam room
+- Teeth Cleaning: clean dental tools or calm dental care visual
+- Teeth Whitening: bright smile care visual, not exaggerated
+- Tooth Filling: professional dental care environment, not graphic
+- Emergency Consultation: calm consultation or clinic reception
+- Cosmetic Consultation: smile consultation or modern clinic detail
+
+Keep service images consistent in crop, quality, and style.
+Do not use scary or graphic dental images.
+
+About:
+- calm, professional, and intentional
+- visually balanced
+- should reinforce trust, comfort, cleanliness, and care through what a first visit is like (3 plain steps), not invented credentials, years or policies
+- include a strong dental-related image or layered visual
+- avoid awkward empty layouts
+
+Booking:
+- polished and product-like
+- easy to follow
+- clear steps
+- strong selected states
+- premium time slot UI
+- clean patient details form
+- clear appointment summary
+- a clear request-received state that says the booking is pending confirmation
+- may include subtle supporting imagery or visual accents, but do not make the booking form harder to use
+
+Footer:
+- refined
+- premium
+- consistent with the brand
+- use clinic settings where relevant
+
+================================================
+BOOKING FLOW
+================================================
+
+Step 1:
+Select a dental service
+
+Step 2:
+Select a date and available time
+
+Step 3:
+Enter:
+- full name
+- email
+- phone
+- optional notes
+
+Step 4:
+Show a request-received screen with a appointment summary. The appointment is pending until the business confirms it: say "Booking request received" and that the business will confirm by email or phone. Never say "confirmed", "booked" or "reserved".
+
+Booking UI should include:
+- clear step indicator
+- nice selected states
+- clean date selection
+- polished time slots
+- appointment summary
+- strong CTA buttons
+
+================================================
+AVAILABILITY LOGIC
+================================================
+
+Available time slots must be generated using:
+
+- business_hours
+- services.duration_minutes
+- clinic_settings.slot_interval_minutes
+- clinic_settings.booking_notice_hours
+- blocked_dates
+- busy times from the get_booked_slots database function (it returns only appointment_date, start_time and end_time; never read the appointments table)
+
+Rules:
+- Only show slots inside working hours
+- Skip blocked dates
+- Skip times that overlap a busy time from get_booked_slots
+- Cancelled appointments never block times (get_booked_slots already leaves them out)
+- Respect booking notice time, measured in the business time zone (clinic_settings.time_zone), not the visitor's browser time zone
+- Read the business time zone from clinic_settings.time_zone. Never guess one: if the value is not a valid IANA time zone, show "Online booking isn't set up yet." and, for the site owner, "Choose your business time zone in the dashboard Settings." (the database refuses bookings in that case too).
+- appointment_date is a calendar date: never pass it to new Date('YYYY-MM-DD') and never use toISOString() to build or show dates, because both can shift the day. Show booking dates and times exactly as stored, on the confirmation screen and in the admin dashboard.
+- Use the selected service duration to calculate end_time
+- New active services added from the dashboard must work in the booking flow
+
+Overlap rule:
+new_start < existing_end AND new_end > existing_start
+
+All slots should be normalized as:
+
+{
+  start: Date,
+  end: Date,
+  label: string
+}
+
+Time safety:
+- Only format real Date objects
+- Never pass invalid strings to format()
+- Never use strings like "yyyy-MM-ddT10:30:00"
+- Always combine the selected date and time correctly
+- Save appointment_date as a Supabase-compatible date
+- Save start_time and end_time as Supabase-compatible time values
+
+================================================
+BOOKING SECURITY RULES
+================================================
+
+Important booking insert rule:
+- When creating an appointment, do not use .insert(...).select() or .insert(...).select().single().
+- Public users are allowed to insert appointments, but they are not allowed to read all appointments.
+- Use insert only, then show the success screen from the local booking data already available in the form.
+- Do not add a public SELECT policy for appointments.
+- To find busy times, call supabase.rpc('get_booked_slots', { p_from: 'YYYY-MM-DD', p_to: 'YYYY-MM-DD' }) for the dates you show (at most 62 days at a time).
+- The database checks every booking request: it sets status to pending and end_time from the service duration, and refuses times outside opening hours, too-soon times, blocked dates and times that overlap another booking.
+- If the insert fails with error code 23P01, show "That time was just booked. Please choose another time.", refresh the available times and keep the form data. For any other error, show the error message from the database (it is written for customers) and keep the form data.
+- In the admin dashboard, if saving a booking's status or time fails with error code 23P01, show "This time overlaps another booking." and keep the previous value.
+- If get_booked_slots fails, never show times as free: show "We couldn't load the available times. Please try again." with a Try again button.
+- Tell a new database from an older one. If loading the tables fails with error code PGRST205 or 42P01 (no tables yet), show "Online booking isn't set up yet." and, for the site owner, "Run the Full Setup SQL from the guide in the Supabase SQL Editor." If the tables load but get_booked_slots is missing (PGRST202) or the settings row has no time_zone, show "Online booking needs a database update." and, for the site owner, "This database was set up with an earlier version of the guide. Don't run the Full Setup SQL again: it can't update existing tables."
+- In the admin settings, choose the time zone from a searchable list of IANA time zones (Intl.supportedValuesOf('timeZone')) instead of free text, and show the database's message if saving fails.
+- If the Supabase URL or key is missing in a production build, show a clear setup message instead of demo data or a simulated admin sign-in.
+- Never change Row Level Security policies or table permissions to make something work. If something cannot work with the current setup, explain the SQL change that would be needed instead of applying it.
+
+================================================
+EXPERIENCE QUALITY BAR
+================================================
+
+Mobile first:
+- Design for a 360-400px phone first, then scale up. No horizontal scrolling at any width.
+- Touch targets at least 44x44px, and the main booking button easy to reach on phones.
+- On phones, show dates as a horizontal day strip or a compact calendar, and times as a wrapping grid of large buttons.
+
+Accessibility:
+- Semantic landmarks (header, nav, main, footer), one h1 per page, headings in order.
+- Every input, select and textarea has a visible label linked with htmlFor and id. Show errors as text next to the field (not color alone) and move focus to the first error.
+- Everything works with a keyboard: days and times are real <button> elements, the selected one has aria-pressed="true", and focus is always visible (never outline: none without a clear replacement).
+- Announce results: the request-received message in role="status", errors in role="alert".
+- Icon-only buttons and links (menu, close, social, show password) have an aria-label. Meaningful images get descriptive alt text; decorative ones alt="".
+- Text contrast at least 4.5:1 (3:1 for large headings), including text over photos.
+
+Motion:
+- Motion only helps orientation: short fades or slides (150-250ms) between booking steps and on hover. No parallax, autoplaying carousels or looping animation.
+- Respect prefers-reduced-motion by turning transitions off.
+
+States (public site and dashboard):
+- Loading: skeletons or a short spinner, never a blank screen.
+- Empty: one helpful sentence and the next action.
+- Error: plain words and a Try again button; keep everything the visitor typed.
+- Success: say exactly what happened. A new booking is pending until the business confirms it, so say "request received", never "confirmed", "booked" or "reserved". Never show success when a request failed.
+
+Honest content:
+- Services, prices, durations, hours, address, phone and email come from the database; do not hardcode them.
+- Do not invent reviews, ratings, testimonials, awards, certifications, years in business, staff names, client counts or statistics. Leave such sections out, or use an obviously editable placeholder for the owner to replace.
+- Lines with no database field (a tagline, who a service is for): short, generic and kept in one editable place; never infer facts about the business.
+- Keep copy short, specific and in the business's own voice.
+
+================================================
+ADMIN AUTH
+================================================
+
+Create a real admin login using Supabase Auth.
+
+Admin login flow:
+1. Admin enters email and password.
+2. Sign in with supabase.auth.signInWithPassword().
+3. If login fails, show a clear error message.
+4. After successful sign in, get the authenticated user.
+5. Use the authenticated user's id.
+6. Check if user.id exists in admin_users.user_id.
+7. If the user exists in admin_users, allow access to dashboard.
+8. If the user is authenticated but not found in admin_users, show:
+   "You are signed in, but you are not authorized as an admin."
+9. Add a loading state while checking session and admin access.
+10. Do not redirect back to login before the admin check finishes.
+
+Rules:
+- Protect all admin routes.
+- Public website should stay accessible without login.
+- Do not check admin access by email.
+- Do not use fake local authentication.
+- Do not rely only on hiding buttons.
+- Do not use clinic_settings for admin authentication.
+- Do not use services or appointments for admin authentication.
+- Admin access is only controlled by admin_users.user_id.
+
+Important:
+- The admin_users table contains user_id values from Supabase Auth.
+- The login email and password belong to a Supabase Auth user.
+- After login, always compare auth.user.id with admin_users.user_id.
+- Do not compare user.email with anything in admin_users.
+
+================================================
+ADMIN DASHBOARD
+================================================
+
+Create a complete dashboard with these pages:
+
+1. Overview
+2. Appointments
+3. Services
+4. Business Hours
+5. Blocked Dates
+6. Clinic Settings
+
+The dashboard must feel like a polished premium product dashboard, not a basic admin template.
+
+Dashboard visual requirements:
+- the same palette and type as the public site, calmer: neutral surfaces and one primary color for actions
+- clear page headers, readable tables, consistent forms, drawers or modals for editing, and text status badges
+
+1. Overview:
+- show useful stats
+- upcoming appointments
+- pending appointments
+- completed appointments
+- active services
+- use polished metric cards and useful layout
+
+2. Appointments:
+- show all appointments from Supabase
+- show patient name, service, date, time, phone, email, status, and notes
+- allow filtering by status
+- allow updating status:
+  - pending
+  - confirmed
+  - cancelled
+  - completed
+- make appointment tables/cards clean, readable, and premium
+
+3. Services:
+This page must be fully manageable, not read-only.
+
+The admin must be able to:
+- add new services
+- edit existing services
+- activate services
+- deactivate services
+
+Each service row should have clear actions.
+
+Service fields:
+- name
+- description
+- duration_minutes
+- price
+- is_active
+
+Important:
+- Existing services must have an Edit action.
+- Editing should open a polished pre-filled form, modal, drawer, or panel.
+- Saving should update the service in Supabase.
+- Inactive services should stay visible in the admin dashboard.
+- Inactive services should not appear on the public booking page.
+- Prefer deactivate instead of hard delete because appointments can reference services.
+- New or updated active services must appear automatically in the booking flow.
+
+4. Business Hours:
+- allow editing each weekday
+- allow open/closed days
+- allow editing start_time and end_time
+- changes must affect available booking slots
+- make the editor clear and easy to use
+
+5. Blocked Dates:
+- allow adding blocked dates
+- allow removing blocked dates
+- show reason
+- blocked dates must prevent bookings
+- make the interface simple and polished
+
+6. Clinic Settings:
+Allow editing:
+- clinic_name
+- clinic_email
+- clinic_phone
+- clinic_address
+- slot_interval_minutes
+- booking_notice_hours
+- time_zone
+
+Updated clinic settings should appear on the public website where relevant.
+
+Dashboard usability (for a non-technical owner):
+- On phones, the sidebar becomes a menu button with a slide-in panel (or a bottom bar), and wide tables become stacked cards.
+- Appointments: upcoming first, a status filter and search by name, email or phone. New visitor requests arrive as "pending"; only the owner's action makes one "confirmed".
+- Status badges use text as well as color.
+- Every save, status change, add or remove shows clear feedback ("Saved", or the database's error message). If saving fails, keep the previous value on screen and never show a success message.
+- Ask for confirmation before cancelling a booking, removing a blocked date or deactivating a service. Do not add buttons that delete bookings; cancel them instead (the database does not allow deleting them).
+- Empty pages explain the next step (for example "No requests yet. Share your booking page link.").
+- Settings include the business time zone as a searchable list of IANA time zones. While it is still the sample default, show a short hint asking the owner to check it.
+- Only build what the tables above support. Do not add staff accounts, payments, reviews, messaging or analytics.
+
+================================================
+QUALITY REQUIREMENTS
+================================================
+
+- Full working app
+- Clean code structure
+- Supabase fully connected
+- Booking flow working
+- Admin login working
+- Protected dashboard working
+- Services management fully working
+- Appointments management working
+- Business hours editing working
+- Blocked dates working
+- Clinic settings editing working
+- Public website uses high-quality dental-specific imagery
+- Hero section includes a strong relevant dental visual
+- Services section includes relevant niche-specific visual treatment or images
+- About section includes authentic dental clinic imagery or visual storytelling
+- Images are properly cropped, responsive, and not broken
+- Image URLs are easy to replace later
+- No placeholder fake data
+- No disconnected dashboard pages
+- No read-only admin pages where editing is expected
+- Premium dental clinic visual direction from the start
+- Dashboard should feel like a polished premium product
+- Admin auth must work using Supabase Auth user.id and admin_users.user_id
+- Keep functionality and visual quality strong from the first version
+- The request-received screen says the booking is pending until the business confirms it
+- Works on a 360px phone with no horizontal scrolling, and fully with a keyboard (visible focus)
+- Every form field has a linked label; errors are shown in text next to the field
+- Loading, empty, error and success states exist for every data view
+- No invented reviews, ratings, awards, statistics or credentials
+- Hosting-ready: a static Vite build in dist with the public/.htaccess page-refresh fallback, no server code, only the two VITE_ variables in .env.example, and a clean npm install
+
+FINAL RESULT:
+Create a complete, working, premium dental clinic booking platform with a high-end public website, strong niche-specific imagery, working admin login, and a polished admin dashboard.
